@@ -11,7 +11,8 @@ Online Curriculum Vitae viewer for **Md. Minaruzzaman Shovon**, hosted at [hello
 - **In-browser PDF rendering** via PDF.js (`3.11.174`) with high-DPI (`devicePixelRatio`) canvas scaling
 - **Responsive layout** tailored for both desktop and mobile viewports (bottom toolbar on small screens, safe-area inset support)
 - **Light & dark mode** automatically following `prefers-color-scheme`
-- **Reader controls**: previous/next page, direct page number input, zoom in/out, fit-to-width, double-click zoom toggle, reload, and fullscreen
+- **Reader controls**: previous/next page, direct page number input, zoom in/out, `Ctrl/Cmd + Scroll` zoom, fit-to-width, double-click zoom toggle, reload, fullscreen, and a keyboard shortcuts popover
+- **Deep linking**: supports `#page=N` URL hashes to open directly on a specific page
 - **Keyboard shortcuts**:
   - `ArrowLeft` / `PageUp` — Previous page
   - `ArrowRight` / `PageDown` — Next page
@@ -19,7 +20,7 @@ Online Curriculum Vitae viewer for **Md. Minaruzzaman Shovon**, hosted at [hello
   - `+` / `=` — Zoom in
   - `-` — Zoom out
   - `0` — Fit to width
-- **Graceful fallbacks**: slow-load notice, error retry, `<noscript>` fallback, and direct link to the PDF
+- **Graceful fallbacks**: skeleton loading placeholder, slow-load notice, error retry, `<noscript>` fallback, and direct link to the PDF
 - **SEO ready**: canonical URL, Open Graph & Twitter/X metadata, Schema.org `ProfilePage` JSON-LD, `robots.txt`, and `sitemap.xml`
 
 ## Files

@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)" />
 <meta name="author" content="Md. Minaruzzaman Shovon" />
 <meta name="robots" content="index, follow" />
 <meta name="description" content="Curriculum Vitae of Md. Minaruzzaman Shovon — view or download the PDF online at helloshovon.cv." />
@@ -38,92 +38,216 @@
 </script>
 <style>
   :root{
-    --bg:#ffffff;
-    --backdrop:#f4f4f4;
-    --text:#111111;
-    --muted:#666666;
-    --line:#e3e3e3;
-    --link:#0645ad;
-    --page-border:#cccccc;
+    --bg:#fbfbfa;
+    --surface:#ffffff;
+    --backdrop:#efefec;
+    --text:#18181b;
+    --muted:#64646c;
+    --line:rgba(24,24,27,0.1);
+    --accent:#1d4ed8;
+    --accent-hover:#1e40af;
+    --accent-fg:#ffffff;
+    --btn-hover:rgba(24,24,27,0.06);
+    --btn-active:rgba(24,24,27,0.11);
+    --badge-bg:rgba(24,24,27,0.06);
+    --page-shadow:0 1px 2px rgba(0,0,0,0.06), 0 10px 28px rgba(0,0,0,0.08);
+    --skeleton:#e4e4e0;
+    --skeleton-shine:#ededeb;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-serif:Georgia, "Times New Roman", Times, serif;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#111111;
-      --backdrop:#1b1b1b;
-      --text:#eeeeee;
-      --muted:#999999;
-      --line:#2c2c2c;
-      --link:#7aa7e8;
-      --page-border:#444444;
+      --bg:#141416;
+      --surface:#1c1c20;
+      --backdrop:#0e0e10;
+      --text:#f4f4f5;
+      --muted:#a1a1aa;
+      --line:rgba(244,244,245,0.12);
+      --accent:#60a5fa;
+      --accent-hover:#93c5fd;
+      --accent-fg:#0b1120;
+      --btn-hover:rgba(244,244,245,0.08);
+      --btn-active:rgba(244,244,245,0.14);
+      --badge-bg:rgba(244,244,245,0.09);
+      --page-shadow:0 2px 6px rgba(0,0,0,0.4), 0 14px 36px rgba(0,0,0,0.5);
+      --skeleton:#232327;
+      --skeleton-shine:#2d2d33;
     }
   }
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
     margin:0;
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family:var(--font-sans);
     background:var(--bg);
     color:var(--text);
     display:flex;
     flex-direction:column;
     height:100dvh;
     overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
-  a{color:var(--link)}
-  a:hover{text-decoration:none}
 
+  /* Header */
   header{
     flex:0 0 auto;
+    background:var(--bg);
     border-bottom:1px solid var(--line);
     padding-top:env(safe-area-inset-top, 0px);
+    z-index:10;
   }
   .bar{
-    padding:14px 20px;
+    max-width:1280px;
+    margin:0 auto;
+    padding:10px 20px;
     display:flex;
-    align-items:baseline;
+    align-items:center;
     justify-content:space-between;
-    gap:16px;
-    flex-wrap:wrap;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
   }
   h1{
     margin:0;
+    font-family:var(--font-serif);
     font-size:18px;
-    font-weight:normal;
-    line-height:1.3;
-  }
-  h1 span{color:var(--muted); font-size:15px}
-  nav, .toolbar{
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size:13px;
-    display:flex;
-    gap:6px;
-    align-items:baseline;
+    font-weight:400;
+    line-height:1.25;
+    letter-spacing:-0.01em;
     white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
-  nav .sep, .toolbar .sep{color:var(--muted)}
-  nav a, nav button, .toolbar button{
-    color:var(--link);
-    text-decoration:underline;
-    text-underline-offset:2px;
-  }
-  nav button, .toolbar button{
-    appearance:none;
-    background:none;
-    border:0;
-    padding:0;
-    margin:0;
-    font:inherit;
-    cursor:pointer;
-  }
-  nav button:disabled, .toolbar button:disabled{
+  .badge{
+    flex:0 0 auto;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
     color:var(--muted);
-    text-decoration:none;
-    cursor:default;
+    background:var(--badge-bg);
+    padding:3px 7px;
+    border-radius:5px;
   }
-  nav a:hover, nav button:hover, .toolbar button:hover{text-decoration:none}
-  nav button:hover:disabled, .toolbar button:hover:disabled{text-decoration:none}
-  nav a:focus-visible, nav button:focus-visible, .toolbar button:focus-visible{outline:1px dotted var(--link); outline-offset:3px}
 
+  nav{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-shrink:0;
+    position:relative;
+  }
+  .btn{
+    appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:34px;
+    padding:0 11px;
+    border:1px solid transparent;
+    border-radius:7px;
+    background:transparent;
+    color:var(--text);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:500;
+    line-height:1;
+    text-decoration:none;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 110ms var(--ease-out);
+  }
+  .btn svg{
+    width:15px;
+    height:15px;
+    flex-shrink:0;
+    stroke:currentColor;
+    stroke-width:1.75;
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .btn:hover:not(:disabled){background:var(--btn-hover)}
+  .btn:active:not(:disabled){background:var(--btn-active); transform:scale(0.97)}
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .btn:disabled{color:var(--muted); opacity:0.45; cursor:default}
+  .btn-icon{width:34px; padding:0}
+  .btn-primary{
+    background:var(--accent);
+    color:var(--accent-fg);
+  }
+  .btn-primary:hover:not(:disabled){background:var(--accent-hover)}
+  .btn-primary:active:not(:disabled){background:var(--accent-hover); transform:scale(0.97)}
+  .btn-outline{
+    border-color:var(--line);
+    background:var(--surface);
+  }
+  .btn-outline:hover:not(:disabled){background:var(--btn-hover)}
+
+  /* Shortcuts popover */
+  .popover{
+    position:absolute;
+    top:calc(100% + 8px);
+    right:0;
+    width:260px;
+    padding:12px 14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.14);
+    z-index:30;
+    font-size:12.5px;
+    transform-origin:top right;
+    transition:opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .popover[hidden]{
+    display:block;
+    opacity:0;
+    transform:scale(0.96) translateY(-4px);
+    pointer-events:none;
+  }
+  .popover-title{
+    margin:0 0 8px;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+  }
+  .shortcut-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .shortcut-list li{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    color:var(--text);
+  }
+  kbd{
+    font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size:11px;
+    padding:2px 6px;
+    border-radius:4px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--muted);
+  }
+
+  /* Main & Viewer */
   main{
     flex:1 1 auto;
     min-height:0;
@@ -136,35 +260,69 @@
     min-height:0;
     display:flex;
     flex-direction:column;
-    background:var(--bg);
+    background:var(--backdrop);
   }
-  .viewer:fullscreen{background:var(--bg)}
+  .viewer:fullscreen{background:var(--backdrop)}
+
+  /* Toolbar */
   .toolbar{
     flex:0 0 auto;
-    padding:9px 20px;
+    background:var(--bg);
     border-bottom:1px solid var(--line);
+    padding:6px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
     flex-wrap:wrap;
-    row-gap:4px;
+    z-index:8;
   }
-  .toolbar .status{color:var(--muted)}
-  .toolbar input{
+  .tool-group{
+    display:flex;
+    align-items:center;
+    gap:2px;
+  }
+  .divider{
+    width:1px;
+    height:18px;
+    background:var(--line);
+    margin:0 8px;
+  }
+  .page-status{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:0 6px;
+    font-size:13px;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .page-status input{
     font:inherit;
-    color:inherit;
-    background:transparent;
-    border:0;
-    border-bottom:1px dotted var(--muted);
-    border-radius:0;
-    width:2.4em;
+    font-weight:500;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:5px;
+    width:2.8em;
+    height:26px;
     text-align:center;
-    padding:0;
+    padding:0 4px;
+    transition:border-color 140ms var(--ease-out);
   }
-  .toolbar input:focus{outline:none; border-bottom:1px solid var(--link)}
-  .toolbar input:disabled{color:var(--muted); border-bottom-color:transparent}
-  @media (pointer:coarse){
-    nav a, nav button, .toolbar button{padding:10px 5px}
-    .toolbar input{padding:6px 0}
-    .msg{top:56px}
+  .page-status input:focus{outline:none; border-color:var(--accent)}
+  .page-status input:disabled{color:var(--muted); background:transparent; border-color:transparent}
+  .zoom-status{
+    min-width:46px;
+    text-align:center;
+    font-size:13px;
+    font-weight:500;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    user-select:none;
   }
+
+  /* Scroller & Pages */
   .scroller{
     flex:1 1 auto;
     min-height:0;
@@ -175,65 +333,122 @@
     background:var(--backdrop);
   }
   .pages{
-    padding:18px 16px 28px;
+    padding:24px 16px 36px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:18px;
+    gap:20px;
     min-width:min-content;
   }
   .page{
-    background:#fff;
-    border:1px solid var(--page-border);
+    background:#ffffff;
+    border-radius:3px;
+    box-shadow:var(--page-shadow);
     line-height:0;
+    overflow:hidden;
   }
   .page canvas{display:block}
+
+  /* States (Loading Skeleton, Slow, Error) */
   .msg{
     position:absolute;
     inset:0;
-    top:37px;
+    top:47px;
     display:flex;
+    flex-direction:column;
     align-items:center;
     justify-content:center;
     padding:24px;
-    text-align:center;
-    background:var(--bg);
-    font-size:15px;
-    line-height:1.6;
-    color:var(--muted);
-    z-index:2;
+    background:var(--backdrop);
+    z-index:5;
   }
   .msg[hidden]{display:none}
-  .msg p{margin:0; max-width:380px}
-  .msg a{white-space:nowrap}
 
-  footer{
-    flex:0 0 auto;
-    border-top:1px solid var(--line);
-    padding:9px 20px calc(9px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size:12px;
+  .skeleton-sheet{
+    width:min(540px, 84vw);
+    aspect-ratio:1 / 1.414;
+    max-height:66vh;
+    background:var(--surface);
+    border-radius:4px;
+    box-shadow:var(--page-shadow);
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .sk-line{
+    height:12px;
+    border-radius:6px;
+    background:linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 50%, var(--skeleton) 75%);
+    background-size:200% 100%;
+    animation:shimmer 1.4s infinite linear;
+  }
+  .sk-title{height:20px; width:52%; margin-bottom:6px}
+  .sk-sub{height:12px; width:34%; margin-bottom:14px}
+  .sk-w100{width:100%}
+  .sk-w85{width:85%}
+  .sk-w70{width:70%}
+  .sk-gap{margin-top:10px}
+  @keyframes shimmer{
+    0%{background-position:200% 0}
+    100%{background-position:-200% 0}
+  }
+  .loading-label{
+    margin:14px 0 0;
+    font-size:13px;
     color:var(--muted);
-    display:none;
   }
+
+  .state-card{
+    max-width:380px;
+    padding:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--page-shadow);
+    text-align:center;
+  }
+  .state-card p{
+    margin:0 0 16px;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--muted);
+  }
+  .state-actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .sk-line{animation:none; background:var(--skeleton)}
+    .btn, .popover{transition:none}
+  }
+
   @media (pointer:coarse){
-    footer{display:block}
+    .btn{height:40px; min-width:40px}
+    .btn-icon{width:40px}
+    .page-status input{height:32px}
   }
-  @media (max-width:560px){
-    .bar{padding:12px 16px; gap:6px}
-    h1{font-size:17px}
-    #fullscreenBtn{display:none}
+
+  @media (max-width:600px){
+    .bar{padding:10px 14px}
+    h1{font-size:16px}
+    .btn-label-desktop{display:none}
+    #fullscreenBtn, #shortcutsBtn{display:none}
     .toolbar{
       order:3;
       border-bottom:0;
       border-top:1px solid var(--line);
-      background:var(--bg);
-      justify-content:center;
-      padding:6px 16px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      justify-content:space-between;
+      gap:2px;
     }
-    .msg{top:0}
-    .pages{padding:12px 8px 20px; gap:12px}
-    footer{display:none}
+    .divider{display:none}
+    .msg{top:0; bottom:53px}
+    .pages{padding:14px 10px 24px; gap:14px}
   }
 </style>
 </head>
@@ -241,13 +456,35 @@
 
 <header>
   <div class="bar">
-    <h1>Md. Minaruzzaman Shovon <span>— CV</span></h1>
-    <nav aria-label="CV">
-      <a href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">Open PDF</a>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="reloadBtn" type="button">Reload</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="fullscreenBtn" type="button">Fullscreen</button>
+    <div class="brand">
+      <h1>Md. Minaruzzaman Shovon</h1>
+      <span class="badge">CV</span>
+    </div>
+    <nav aria-label="Document actions">
+      <a class="btn btn-primary" href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>Open PDF</span>
+      </a>
+      <button class="btn btn-outline btn-icon" id="reloadBtn" type="button" title="Reload PDF" aria-label="Reload PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="btn btn-outline btn-icon" id="fullscreenBtn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">
+        <svg id="fsIconEnter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <svg id="fsIconExit" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+      </button>
+      <button class="btn btn-outline btn-icon" id="shortcutsBtn" type="button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="shortcutsPopover">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+      </button>
+      <div class="popover" id="shortcutsPopover" role="dialog" aria-label="Keyboard shortcuts" hidden>
+        <p class="popover-title">Shortcuts</p>
+        <ul class="shortcut-list">
+          <li><span>Previous / Next page</span><span><kbd>←</kbd> <kbd>→</kbd></span></li>
+          <li><span>First / Last page</span><span><kbd>Home</kbd> <kbd>End</kbd></span></li>
+          <li><span>Zoom in / out</span><span><kbd>+</kbd> <kbd>−</kbd></span></li>
+          <li><span>Fit width</span><span><kbd>0</kbd></span></li>
+          <li><span>Quick zoom</span><span><kbd>Double-click</kbd></span></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
@@ -255,49 +492,91 @@
 <main>
   <div class="viewer" id="viewerWrap">
     <div class="toolbar" role="toolbar" aria-label="PDF reader controls">
-      <button id="prevBtn" type="button" disabled>← Prev</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="nextBtn" type="button" disabled>Next →</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <span class="status">Page <input id="pageInput" type="text" inputmode="numeric" pattern="[0-9]*" value="–" aria-label="Page number" disabled> of <span id="pageTotal">–</span></span>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="zoomOutBtn" type="button" disabled>− Zoom out</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <span class="status" id="zoomStatus">Fit</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="zoomInBtn" type="button" disabled>Zoom in +</button>
-      <span class="sep" aria-hidden="true">·</span>
-      <button id="fitBtn" type="button" disabled>Fit width</button>
+      <div class="tool-group">
+        <button class="btn" id="prevBtn" type="button" title="Previous page (←)" aria-label="Previous page" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="btn-label-desktop">Prev</span>
+        </button>
+        <span class="page-status">
+          <input id="pageInput" type="text" inputmode="numeric" pattern="[0-9]*" value="–" aria-label="Page number" disabled>
+          <span>/</span>
+          <span id="pageTotal">–</span>
+        </span>
+        <button class="btn" id="nextBtn" type="button" title="Next page (→)" aria-label="Next page" disabled>
+          <span class="btn-label-desktop">Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <div class="tool-group">
+        <button class="btn btn-icon" id="zoomOutBtn" type="button" title="Zoom out (-)" aria-label="Zoom out" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+        </button>
+        <span class="zoom-status" id="zoomStatus" aria-live="polite">Fit</span>
+        <button class="btn btn-icon" id="zoomInBtn" type="button" title="Zoom in (+)" aria-label="Zoom in" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+        </button>
+        <button class="btn" id="fitBtn" type="button" title="Fit to width (0)" aria-label="Fit to width" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg>
+          <span class="btn-label-desktop">Fit</span>
+        </button>
+      </div>
     </div>
 
-    <div class="scroller" id="scroller">
+    <div class="scroller" id="scroller" tabindex="0" aria-label="CV document pages">
       <div class="pages" id="pages"></div>
     </div>
 
-    <div class="msg" id="loadingState" role="status">
-      <p>Loading…</p>
+    <div class="msg" id="loadingState" role="status" aria-live="polite">
+      <div class="skeleton-sheet" aria-hidden="true">
+        <div class="sk-line sk-title"></div>
+        <div class="sk-line sk-sub"></div>
+        <div class="sk-line sk-w100"></div>
+        <div class="sk-line sk-w85"></div>
+        <div class="sk-line sk-w70"></div>
+        <div class="sk-line sk-w100 sk-gap"></div>
+        <div class="sk-line sk-w85"></div>
+        <div class="sk-line sk-w100"></div>
+        <div class="sk-line sk-w70"></div>
+      </div>
+      <p class="loading-label">Loading CV…</p>
     </div>
 
     <div class="msg" id="slowState" hidden>
-      <p>It’s taking a while to load. You can <a href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">open the PDF directly</a>, or <a href="#" id="retryBtn">try again</a>.</p>
+      <div class="state-card">
+        <p>It’s taking a while to load the viewer. You can open the PDF directly or try again.</p>
+        <div class="state-actions">
+          <a class="btn btn-primary" href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">Open PDF directly</a>
+          <button class="btn btn-outline" id="retryBtn" type="button">Try again</button>
+        </div>
+      </div>
     </div>
 
     <div class="msg" id="errorState" hidden>
-      <p>The PDF couldn’t be loaded here. You can <a href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">open the PDF directly</a>, or <a href="#" id="errorRetryBtn">try again</a>.</p>
+      <div class="state-card">
+        <p>The PDF couldn’t be loaded here. You can open it directly in a new tab or try again.</p>
+        <div class="state-actions">
+          <a class="btn btn-primary" href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">Open PDF directly</a>
+          <button class="btn btn-outline" id="errorRetryBtn" type="button">Try again</button>
+        </div>
+      </div>
     </div>
 
     <noscript>
       <style>#loadingState{display:none}</style>
       <div class="msg">
-        <p>JavaScript is disabled. You can <a href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">open or download the CV PDF directly</a>.</p>
+        <div class="state-card">
+          <p>JavaScript is disabled. You can open or download the CV PDF directly.</p>
+          <div class="state-actions">
+            <a class="btn btn-primary" href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">Open PDF directly</a>
+          </div>
+        </div>
       </div>
     </noscript>
   </div>
 </main>
-
-<footer>
-  Having trouble reading it here? <a href="https://www.shovon.bd/resume.pdf" target="_blank" rel="noopener">Open the PDF directly</a>.
-</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -319,6 +598,11 @@
     var pageInput = document.getElementById("pageInput");
     var pageTotal = document.getElementById("pageTotal");
     var zoomStatus = document.getElementById("zoomStatus");
+    var shortcutsBtn = document.getElementById("shortcutsBtn");
+    var shortcutsPopover = document.getElementById("shortcutsPopover");
+    var fsBtn = document.getElementById("fullscreenBtn");
+    var fsIconEnter = document.getElementById("fsIconEnter");
+    var fsIconExit = document.getElementById("fsIconExit");
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     var pdfDoc = null;
@@ -390,6 +674,7 @@
       zoomStatus.textContent = fitMode ? "Fit" : Math.round(scale * 100) + "%";
       prevBtn.disabled = currentPage <= 1;
       nextBtn.disabled = currentPage >= pdfDoc.numPages;
+      fitBtn.disabled = fitMode;
     }
 
     function renderAll(keepPage) {
@@ -407,7 +692,7 @@
           if (token !== renderToken) return;
           if (fitMode) scale = fitScale(page);
           var viewport = page.getViewport({ scale: scale });
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
 
           var holder = document.createElement("div");
           holder.className = "page";
@@ -462,7 +747,7 @@
       var el = pagesEl.querySelector('[data-page="' + n + '"]');
       if (!el) return;
       currentPage = n;
-      var top = Math.max(pageTop(el) - 12, 0);
+      var top = Math.max(pageTop(el) - 16, 0);
       if (instant) {
         scroller.scrollTop = top;
       } else if (scroller.scrollTo) {
@@ -520,6 +805,20 @@
       renderAll(currentPage);
     });
 
+    var wheelZoomTimer = null;
+    scroller.addEventListener("wheel", function (e) {
+      if (!pdfDoc || (!e.ctrlKey && !e.metaKey)) return;
+      e.preventDefault();
+      fitMode = false;
+      var factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+      scale = Math.max(0.25, Math.min(4, scale * factor));
+      updateStatus();
+      clearTimeout(wheelZoomTimer);
+      wheelZoomTimer = setTimeout(function () {
+        if (!rendering) renderAll(currentPage);
+      }, 90);
+    }, { passive: false });
+
     zoomInBtn.addEventListener("click", function () {
       if (!pdfDoc || rendering) return;
       fitMode = false;
@@ -538,7 +837,26 @@
       renderAll(currentPage);
     });
 
+    function setPopover(open) {
+      shortcutsPopover.hidden = !open;
+      shortcutsBtn.setAttribute("aria-expanded", String(open));
+    }
+    shortcutsBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setPopover(shortcutsPopover.hidden);
+    });
+    document.addEventListener("click", function (e) {
+      if (!shortcutsPopover.hidden && !shortcutsPopover.contains(e.target) && e.target !== shortcutsBtn) {
+        setPopover(false);
+      }
+    });
+
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !shortcutsPopover.hidden) {
+        setPopover(false);
+        shortcutsBtn.focus();
+        return;
+      }
       if (!pdfDoc || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") { goToPage(currentPage + 1); }
@@ -557,6 +875,11 @@
       resizeTimer = setTimeout(function () { renderAll(currentPage); }, 250);
     });
 
+    function initialPageFromHash() {
+      var m = window.location.hash.match(/page=(\d+)/i);
+      return m ? Math.max(1, parseInt(m[1], 10)) : 1;
+    }
+
     function load() {
       showLoading();
       setControlsEnabled(false);
@@ -574,17 +897,16 @@
 
       pdfjsLib.getDocument(PDF_URL).promise.then(function (doc) {
         pdfDoc = doc;
-        renderAll(1);
+        renderAll(initialPageFromHash());
       }).catch(function () {
         showError();
       });
     }
 
     document.getElementById("reloadBtn").addEventListener("click", load);
-    document.getElementById("retryBtn").addEventListener("click", function (e) { e.preventDefault(); load(); });
-    document.getElementById("errorRetryBtn").addEventListener("click", function (e) { e.preventDefault(); load(); });
+    document.getElementById("retryBtn").addEventListener("click", load);
+    document.getElementById("errorRetryBtn").addEventListener("click", load);
 
-    var fsBtn = document.getElementById("fullscreenBtn");
     fsBtn.addEventListener("click", function () {
       if (document.fullscreenElement) {
         document.exitFullscreen();
@@ -593,7 +915,11 @@
       }
     });
     document.addEventListener("fullscreenchange", function () {
-      fsBtn.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+      var active = !!document.fullscreenElement;
+      fsIconEnter.hidden = active;
+      fsIconExit.hidden = !active;
+      fsBtn.setAttribute("aria-label", active ? "Exit fullscreen" : "Toggle fullscreen");
+      fsBtn.title = active ? "Exit fullscreen" : "Fullscreen";
       if (pdfDoc && fitMode) {
         setTimeout(function () { renderAll(currentPage); }, 150);
       }
